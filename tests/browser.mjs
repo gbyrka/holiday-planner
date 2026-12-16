@@ -33,6 +33,7 @@ async function run(browser, width, height, mobile) {
       configurable: true,
       value: async (data) => {
         window.link = data.url
+        window.shareTitle = data.title
       },
     })
   })
@@ -48,6 +49,8 @@ async function run(browser, width, height, mobile) {
   await wait('.hm-pin')
   await checkWidth()
   assert.equal(await text('h1'), 'Gdzie na wakacje?')
+  assert.equal(await text('.brand'), 'Holiday Planner')
+  assert.equal(await page.locator('#analytics-consent').isVisible(), false)
   assert.deepEqual(
     [...files].filter((p) => p.endsWith('.bin')),
     ['/data/weather-EU.bin']
@@ -62,6 +65,8 @@ async function run(browser, width, height, mobile) {
     await ready()
     assert.equal(await page.getAttribute('html', 'lang'), lang)
     await checkWidth()
+    assert.ok((await page.title()).startsWith('Holiday Planner — '))
+    assert.equal(await text('.brand'), 'Holiday Planner')
     assert.doesNotMatch(await text('#app'), /undefined|\{count\}|\{n\}/)
     await click('[data-edit="dates"]')
     assert.ok((await page.locator('.days button').count()) >= 28)
@@ -96,6 +101,7 @@ async function run(browser, width, height, mobile) {
   await click('#share-detail')
   const link = await page.evaluate(() => window.link)
   assert.ok(link.includes('place=madrid'))
+  assert.equal(await page.evaluate(() => window.shareTitle), 'Holiday Planner · Madryt')
   await click('[data-panel="best"]')
   assert.equal(await page.locator('.month-option').count(), 12)
   await click('.month-option')

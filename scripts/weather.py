@@ -78,7 +78,7 @@ def get(place, cache, offline):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--cache', type=Path, default=Path.home() / '.cache/holiday-replay')
+    parser.add_argument('--cache', type=Path, default=Path.home() / '.cache/holiday-planner')
     parser.add_argument('--offline', action='store_true', help='Only read cached responses')
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)

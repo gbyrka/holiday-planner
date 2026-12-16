@@ -1686,3 +1686,59 @@ dialog.detail {
     left: calc(100% - 1020px);
   }
 }
+
+/* A compact, non-blocking choice in the same flow as the planner. */
+#analytics-consent {
+  margin-top: 16px;
+  padding: 11px 16px;
+  border: 1px solid #dfe6e4;
+  border-radius: 16px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+#analytics-consent p {
+  color: var(--muted);
+}
+#analytics-consent a {
+  color: var(--sea);
+}
+#analytics-consent div {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+#analytics-consent button {
+  min-height: 40px;
+  min-width: 104px;
+  padding-inline: 14px;
+  color: var(--sea);
+  border: 1px solid #b2ceca;
+  border-radius: 22px;
+}
+#analytics-consent button:hover {
+  background: var(--mint);
+}
+@media (max-width: 700px) {
+  #analytics-consent {
+    display: block;
+    font-size: 13px;
+    margin-top: 12px;
+    padding: 12px;
+  }
+  #analytics-consent div {
+    margin-top: 10px;
+  }
+  #analytics-consent button {
+    flex: 1;
+    min-width: 0;
+    min-height: 42px;
+  }
+}
+@media (max-width: 355px) {
+  .brand { font-size: 17px; }
+  .brand img { width: 28px; }
+}

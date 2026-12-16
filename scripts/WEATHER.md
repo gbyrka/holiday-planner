@@ -5,7 +5,7 @@ provides these data through its [Daily API](https://power.larc.nasa.gov/docs/ser
 in collaboration with the [Atmospheric Science Data Center](https://power.larc.nasa.gov/docs/acknowledgements/).
 [License information](https://registry.opendata.aws/nasa-power/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Holiday Replay selects 332 locations and repacks the POWER daily point series for
+Holiday Planner selects 332 locations and repacks the POWER daily point series for
 each into local binary files. We use maximum air temperature at 2 m
 (`T2M_MAX`, °C) and corrected daily precipitation (`PRECTOTCORR`, mm/day),
 in POWER local solar time. The [meteorological grid](https://power.larc.nasa.gov/docs/services/)
@@ -14,7 +14,7 @@ Temperature at a particular elevation, or rainfall on a particular beach,
 can differ substantially. Island and regional names refer to a single
 representative point listed in `data/places.json`.
 
-A replay tests trips beginning in each year from 2006 through 2025, using
+Holiday Planner compares trips beginning in each year from 2006 through 2025, using
 the same number of consecutive days. January 2026 supplies data for trips
 that crossed the new year. In common years February 29 starts shift to
 February 28. A day qualifies when the maximum temperature is within the
@@ -30,7 +30,7 @@ python3 scripts/weather.py
 node --test tests/weather.test.mjs
 ```
 
-The script caches original API responses in `~/.cache/holiday-replay`.
+The script caches original API responses in `~/.cache/holiday-planner`.
 Use `--cache DIRECTORY` to change this path or start a fresh snapshot, and
 `--offline` to rebuild from an existing cache without network requests.
 The script verifies the coordinates, dates, units and values before

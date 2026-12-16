@@ -1,5 +1,5 @@
-import { languages } from './i18n.js'
-import { $, $$, icon, esc, btn, tone, locale, picture, credit, popup, dialog } from './ui.js'
+import { languages } from './i18n.js?v=planner1'
+import { $, $$, icon, esc, btn, tone, locale, picture, credit, popup, dialog } from './ui.js?v=planner1'
 import { regionalData } from './regions.js'
 import { parsePlan, encodePlan, startsFor, compare, DAY, yearOf, monthOf } from './weather.js'
 import { createMap } from './map.js'
@@ -8,14 +8,19 @@ import { detail } from './detail.js'
 
 function read(key) {
   try {
-    return localStorage.getItem('holiday-replay:' + key)
+    const current = localStorage.getItem('holiday-planner:' + key)
+    if (current !== null) return current
+    // Keep saved places and language from the original release.
+    const previous = localStorage.getItem('holiday-replay:' + key)
+    if (previous !== null) store(key, previous)
+    return previous
   } catch {
     return null
   }
 }
 function store(key, value) {
   try {
-    localStorage.setItem('holiday-replay:' + key, value)
+    localStorage.setItem('holiday-planner:' + key, value)
   } catch {
     /* private browsing */
   }
@@ -65,7 +70,7 @@ function render() {
   map?.destroy()
   cancelAnimationFrame(slideFrame)
   document.documentElement.lang = lang
-  document.title = 'Holiday Replay — ' + t('title')
+  document.title = 'Holiday Planner — ' + t('title')
   const fields = [
     ['dates', 'calendar-days'],
     ['temp', 'thermometer'],
@@ -74,7 +79,7 @@ function render() {
   ]
   $('#app').innerHTML = `
     <header><div class="wrap bar">
-      <a class="brand" href="./"><img src="assets/sun.svg" width="46" height="41" alt="">Holiday Replay</a>
+      <a class="brand" href="./"><img src="assets/sun.svg" width="46" height="41" alt="">Holiday Planner</a>
       <nav>
         <button id="about" aria-label="${t('about')}">${icon('circle-help')}<span>${t(
     'about'
@@ -120,6 +125,13 @@ function render() {
             ${btn(t('later'), 'chevron-right', 'later', 18)}
           </div>
         </section>
+        <aside id="analytics-consent" tabindex="-1" aria-label="${t('analyticsSettings')}" hidden>
+          <p>${t('analyticsInfo')} <a href="https://policies.google.com/technologies/partner-sites?hl=${lang}" target="_blank" rel="noopener noreferrer">${t('privacy')}</a></p>
+          <div>
+            <button type="button" id="analytics-reject">${t('decline')}</button>
+            <button type="button" id="analytics-accept">${t('allow')}</button>
+          </div>
+        </aside>
         <div class="mobile-tabs">
           <button data-tab="map">${icon('map', 17)}${t('map')}</button>
           <button data-tab="list">${icon('list', 19)}${t('list')}</button>
@@ -161,7 +173,12 @@ function render() {
       <span>${t('data')} · ${sources} · 2006–2025</span>
       <button id="method">${t('disclaimer')} ${icon('info', 15)}</button>
       <button id="credits">${t('credits')}</button>
+      <button id="analytics-settings" aria-controls="analytics-consent" hidden>${t('analyticsSettings')}</button>
     </footer>`
+  // Optional statistics should never delay or block the planner.
+  import('./analytics.js')
+    .then(({ mountAnalytics }) => mountAnalytics())
+    .catch(() => { /* An extension may block analytics scripts. */ })
   map = createMap($('#map'), {
     lang,
     onSelect: showDetail,
@@ -478,7 +495,7 @@ async function share(place) {
   if (place) args.set('place', place.id)
   else if (query.trim()) args.set('q', query.trim().slice(0, 100))
   url.hash = args.toString()
-  const title = 'Holiday Replay' + (place ? ' · ' + place.name : '')
+  const title = 'Holiday Planner' + (place ? ' · ' + place.name : '')
   if (navigator.share) {
     try {
       await navigator.share({ title, url: url.href })

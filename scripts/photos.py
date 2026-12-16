@@ -18,7 +18,7 @@ CREDITS = ROOT / 'data' / 'credits.json'
 DEST = ROOT / 'assets' / 'places'
 API = 'https://commons.wikimedia.org/w/api.php'
 client = requests.Session()
-client.headers['User-Agent'] = 'HolidayReplay/1.0 (https://github.com/gbyrka/holiday-planner)'
+client.headers['User-Agent'] = 'HolidayPlanner/1.0 (https://github.com/gbyrka/holiday-planner)'
 
 
 def fetch(url, **params):

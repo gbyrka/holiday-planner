@@ -180,10 +180,10 @@ test('social image metadata is present in static HTML and points to the local JP
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
   const base = html.match(/<link rel="canonical" href="([^"]+)"/)[1]
   assert.ok(base.startsWith('https://'))
-  const imageURL = new URL('assets/holiday-replay.jpg', base).href
+  const imageURL = new URL('assets/holiday-planner.jpg', base).href
   for (const key of ['og:image', 'og:image:secure_url', 'twitter:image'])
     assert.ok(html.includes('="' + key + '" content="' + imageURL + '"'))
-  const image = readFileSync(new URL('../assets/holiday-replay.jpg', import.meta.url))
+  const image = readFileSync(new URL('../assets/holiday-planner.jpg', import.meta.url))
   const frame = image.indexOf(Buffer.from([0xff, 0xc0]))
   assert.ok(frame >= 0)
   assert.equal(image.readUInt16BE(frame + 5), 630)

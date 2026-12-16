@@ -1,4 +1,4 @@
-import { translator } from './i18n.js'
+import { translator } from './i18n.js?v=planner1'
 import { end } from './weather.js'
 
 export const $ = (selector, root = document) => root.querySelector(selector)
