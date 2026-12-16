@@ -1,0 +1,10 @@
+Made with Natural Earth. https://www.naturalearthdata.com/
+Natural Earth 1:50m Admin 0 – Countries (5.1.1) and Lakes + Reservoirs (5.0.0).
+https://naturalearth.s3.amazonaws.com/50m_cultural/ne_50m_admin_0_countries.zip
+https://naturalearth.s3.amazonaws.com/50m_physical/ne_50m_lakes.zip
+Public domain. https://www.naturalearthdata.com/about/terms-of-use/
+
+The interactive map uses a cylindrical Miller projection. In map.json each area's
+SVG path uses 100 units per projected degree. Its box and the country label
+anchors use projected degrees. Lake polygons have tint 0. Country names come
+from the browser's locale data. The borders follow the Natural Earth dataset.
