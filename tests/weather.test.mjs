@@ -134,16 +134,43 @@ test('shared plans round-trip and impossible dates fall back to defaults', () =>
   }
 })
 
-test('best dates finds one optimal start in each of twelve months', () => {
-  const plan = parsePlan('2028-09-01,7,22,28,1,5')
-  const months = bestDates(madrid, plan)
-  assert.equal(months.length, 12)
-  months.forEach((best, i) => {
-    assert.equal(new Date(best.start).getUTCMonth(), i)
-    for (let date = Date.UTC(2028, i, 1); date < Date.UTC(2028, i + 1, 1); date += DAY) {
-      assert.ok(compare(best, replay(madrid, { ...plan, start: date })) <= 0)
-    }
-  })
+test('calendar covers every valid date and ranks full trips, including leap day and December starts', () => {
+  for (const year of [2027, 2028]) {
+    const plan = parsePlan(`${year}-09-01,31,22,28,1,10`)
+    const { months, best } = bestDates(madrid, plan)
+    assert.deepEqual(
+      months.map((m) => m.length),
+      [31, year === 2028 ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    )
+    months.forEach((month, m) => {
+      month.forEach(({ start, dayWins, wins, matches, score }, i) => {
+        assert.equal(start, Date.UTC(year, m, i + 1))
+        const trip = replay(madrid, { ...plan, start }, true)
+        assert.equal(dayWins, trip.history.filter(({ days }) => days[0].ok).length)
+        assert.equal(wins, trip.wins)
+        assert.equal(matches, trip.matches)
+        assert.equal(score, trip.score)
+      })
+    })
+    assert.deepEqual(best, months.flat().sort(compare)[0])
+  }
+})
+
+test('daily counts are independent of trip length and target, with ties going to the earliest start', () => {
+  const sample = new ArrayBuffer(DAYS * 4)
+  const view = new DataView(sample)
+  // Only Jan 3 qualifies, so Jan 2 and Jan 3 tie for the most matches on two-day trips.
+  for (const offset of startsFor(Date.UTC(2027, 0, 3))) view.setInt16(offset * 4, 2500, true)
+  const weather = createWeather(sample, 1, {})
+  const plan = parsePlan('2027-09-01,1,22,28,1,1')
+  const single = weather.bestDates(0, plan)
+  const pair = weather.bestDates(0, { ...plan, length: 2, target: 2 })
+  const counts = (calendar) => calendar.months.flat().map((d) => d.dayWins)
+  assert.deepEqual(counts(single), counts(pair))
+  assert.equal(single.best.start, Date.UTC(2027, 0, 3))
+  assert.equal(pair.months[0][2].dayWins, YEARS)
+  assert.equal(pair.months[0][2].wins, 0)
+  assert.equal(pair.best.start, Date.UTC(2027, 0, 2))
 })
 
 test('each location has a downloadable local WebP and a photo credit', () => {

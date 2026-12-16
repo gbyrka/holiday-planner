@@ -1,5 +1,5 @@
-import { translator } from './i18n.js?v=planner1'
-import { end } from './weather.js'
+import { translator } from './i18n.js?v=planner2'
+import { end } from './weather.js?v=planner2'
 
 export const $ = (selector, root = document) => root.querySelector(selector)
 export const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector))

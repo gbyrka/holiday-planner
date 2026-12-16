@@ -101,13 +101,19 @@ export function createWeather(buffer, count, overflow) {
 
   function bestDates(index, plan) {
     const year = yearOf(plan.start)
-    const months = []
-    for (let day = Date.UTC(year, 0, 1); yearOf(day) === year; day += DAY) {
-      const result = replay(index, { ...plan, start: day })
-      const m = monthOf(day)
-      if (!months[m] || compare(result, months[m]) < 0) months[m] = { ...result, start: day }
+    const months = Array.from({ length: 12 }, () => [])
+    const singleDay = { ...plan, length: 1, target: 1 }
+    let best
+    for (let start = Date.UTC(year, 0, 1); yearOf(start) === year; start += DAY) {
+      // Both comparisons use the same historical dates, including the Feb 29 fallback.
+      const offsets = startsFor(start)
+      const { wins, matches, score } = replay(index, plan, false, offsets)
+      const dayWins = plan.length === 1 ? wins : replay(index, singleDay, false, offsets).wins
+      const entry = { start, dayWins, wins, matches, score }
+      months[monthOf(start)].push(entry)
+      if (!best || compare(entry, best) < 0) best = entry
     }
-    return months
+    return { months, best }
   }
 
   return { replay, bestDates }

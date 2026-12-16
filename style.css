@@ -628,6 +628,10 @@ footer {
 footer span {
   gap: 4px;
 }
+.byline a {
+  color: var(--sea);
+  font-weight: 650;
+}
 footer button {
   font-weight: 500;
 }
@@ -1079,52 +1083,357 @@ dialog.detail {
   outline: 2px solid var(--ink);
   outline-offset: 0;
 }
-#best-panel p {
-  font-size: 14px;
-  margin: 14px 0;
+/* Weather calendar */
+@media (min-width: 700px) {
+  dialog.show-calendar {
+    width: min(950px, 96%);
+  }
 }
-.suggestion {
+.show-calendar .postcard,
+.show-calendar .stats,
+.show-calendar .photo-source {
+  display: none;
+}
+.weather-key,
+.weather-key span,
+.scale,
+.month-nav,
+.day-preview,
+.trip-preview {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-  padding: 13px;
-  background: var(--mint);
-  border-radius: 14px;
-  font-size: 15px;
-  margin-bottom: 8px;
 }
-.suggestion button {
-  min-height: 38px;
-  padding: 0 13px;
+.weather-key {
+  gap: 12px;
+  margin: 15px 0 8px;
   font-size: 13px;
+  font-weight: 650;
 }
-.month-option {
-  display: grid;
-  width: 100%;
-  grid-template-columns: 46px 125px 1fr 53px 18px;
+.weather-key span {
+  gap: 5px;
+}
+.weather-key .icon {
+  color: var(--sea);
+}
+.scale {
+  margin-left: auto;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.scale i {
+  width: 6px;
+  height: 12px;
+}
+.scale i:first-child {
+  margin-left: 7px;
+  border-radius: 4px 0 0 4px;
+}
+.scale i:last-child {
+  margin-right: 7px;
+  border-radius: 0 4px 4px 0;
+}
+.calendar-info {
   font-size: 14px;
-  min-height: 42px;
+  margin-bottom: 10px;
 }
-.month-option b {
+#weather-grid {
+  display: grid;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.heat-row {
+  display: grid;
+  grid-template-columns: 52px repeat(31, minmax(0, 1fr));
+  gap: 3px;
+  align-items: stretch;
+  min-height: clamp(24px, 3.2vh, 30px);
+}
+.axis {
+  position: sticky;
+  top: 66px;
+  background: white;
+  z-index: 2;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--muted);
+  text-align: center;
+  align-items: center;
+  min-height: 21px;
+}
+.axis b {
+  text-align: left;
+}
+[data-zoom] {
   text-transform: capitalize;
+  font-size: 13px;
+  justify-content: space-between;
+  color: var(--sea);
+  border-radius: 5px;
+  gap: 0;
+  scroll-margin-block: 85px 145px;
 }
-.month-option strong {
-  color: var(--tone);
-  text-align: right;
+.heat-row:has([aria-pressed='true']) [data-zoom],
+.axis .marked {
+  background: var(--mint);
+  color: #005e5c;
+  border-radius: 5px;
+  font-weight: 750;
 }
-.month-option span {
+.heat-cell {
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 650;
+  color: #0c3039;
+  gap: 0;
+  scroll-margin-block: 80px 155px;
+}
+.heat-cell.zero {
+  color: #60717b;
   font-weight: 500;
 }
-.month-option i {
-  display: block;
-  height: 9px;
-  border-radius: 6px;
-  background: #edf2ef;
+.heat-cell.dark {
+  color: white;
 }
-.month-option i i {
-  background: var(--tone);
+.heat-cell[aria-pressed='true'] {
+  position: relative;
+  z-index: 1;
+  box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 3px white, 0 0 0 1px white;
+}
+@media (hover: hover) {
+  .heat-cell:enabled:hover {
+    color: #112d39;
+    outline: 2px solid #f69931;
+    outline-offset: 0;
+  }
+  .heat-cell.dark:enabled:hover {
+    color: white;
+  }
+  [data-zoom]:hover,
+  #best-trip:enabled:hover {
+    background: var(--mint);
+  }
+}
+.month-nav {
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.month-nav strong {
+  text-align: center;
+  flex: 1;
+  font-size: 16px;
+}
+.month-nav strong::first-letter {
+  text-transform: uppercase;
+}
+.month-nav .icon-btn,
+.day-preview .icon-btn {
+  background: #f2f6f5;
+  color: var(--sea);
+}
+#whole-year,
+#best-trip {
+  min-height: 38px;
+  font-size: 13px;
+  color: var(--sea);
+}
+#weather-grid.zoomed,
+.month-nav {
+  max-width: 600px;
+  margin-inline: auto;
+}
+#weather-grid.zoomed {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+.zoomed b {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: capitalize;
+  font-weight: 550;
+}
+.zoomed .heat-cell {
+  height: clamp(47px, 7vh, 66px);
+  flex-direction: column;
+  border-radius: 9px;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.15;
+}
+.heat-cell small {
+  font-size: 12px;
+  font-weight: 500;
+}
+.calendar-preview {
+  background: white;
+  z-index: 2;
+  padding-block: 9px;
+}
+@media (min-height: 570px) {
+  .calendar-preview {
+    position: sticky;
+    bottom: 0;
+  }
+}
+.day-preview {
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 9px;
+}
+#day-count {
+  min-width: 190px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 650;
+}
+#day-count span::before {
+  content: '· ';
+}
+#best-trip {
+  margin-left: auto;
+  padding: 0 10px;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+#best-trip:disabled {
+  color: var(--sea);
+  border-color: transparent;
+  opacity: 1;
+}
+#best-trip:disabled .icon {
+  display: none;
+}
+.trip-preview {
+  padding: 12px 16px;
+  border-radius: 15px;
+  gap: 8px;
+  background: var(--mint);
+  justify-content: space-between;
+}
+.trip-preview span {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #406160;
+}
+#trip-score {
+  color: #006963;
+  margin-left: 5px;
+}
+@media (max-width: 834px) {
+  .heat-cell span,
+  .axis span:not(.tick) {
+    visibility: hidden;
+  }
+  .zoomed span {
+    visibility: visible;
+  }
+  .heat-row {
+    grid-template-columns: 44px repeat(31, minmax(0, 1fr));
+    gap: 1px;
+  }
+  .heat-cell {
+    border-radius: 3px;
+  }
+  .axis span {
+    justify-self: center;
+    font-size: 11px;
+  }
+  [data-zoom] {
+    font-size: 12px;
+  }
+  .calendar-info {
+    font-size: 13px;
+  }
+}
+@media (max-width: 540px) {
+  .weather-key {
+    font-size: 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .scale i {
+    width: 3px;
+    height: 10px;
+  }
+  .day-preview {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  #day-count {
+    min-width: 0;
+    font-size: 13px;
+    flex: 1;
+    line-height: 1.4;
+    font-weight: 550;
+  }
+  #day-count span {
+    display: block;
+    font-weight: 700;
+    color: var(--sea);
+  }
+  #day-count span::before {
+    content: none;
+  }
+  #best-trip {
+    font-size: 12px;
+    min-height: 30px;
+    padding-inline: 8px;
+  }
+  .day-preview .icon-btn {
+    width: 35px;
+    height: 35px;
+  }
+  .month-nav {
+    gap: 4px;
+  }
+  .month-nav strong {
+    font-size: 14px;
+  }
+  .trip-preview {
+    padding: 11px;
+    font-size: 14px;
+  }
+  .trip-preview span {
+    font-size: 12px;
+  }
+  .trip-preview .primary {
+    flex-shrink: 0;
+    min-height: 40px;
+    font-size: 13px;
+    gap: 4px;
+    padding-inline: 10px;
+  }
+  .zoomed .heat-cell {
+    font-size: 16px;
+  }
+}
+@media (max-width: 370px) {
+  .trip-preview {
+    display: grid;
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .trip-preview span {
+    margin-bottom: 1px;
+  }
+}
+@media (max-width: 540px) and (max-height: 720px) {
+  .calendar-preview {
+    display: contents;
+  }
+  .day-preview {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    z-index: 2;
+    padding-block: 7px;
+    margin-bottom: 0;
+  }
+  .heat-row {
+    min-height: 23px;
+  }
 }
 
 @media (max-width: 1150px) {
@@ -1443,11 +1752,6 @@ dialog.detail {
   }
   .year-row {
     gap: 8px;
-  }
-  .month-option {
-    grid-template-columns: 34px 108px 1fr 42px 14px;
-    font-size: 13px;
-    gap: 6px;
   }
   .stepper {
     gap: 3px;

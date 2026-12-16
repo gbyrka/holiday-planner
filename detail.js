@@ -1,11 +1,10 @@
-import { $, $$, icon, esc, btn, tone, picture, credit, popup } from './ui.js'
-import { compare, yearOf } from './weather.js'
+import { $, $$, icon, esc, btn, tone, picture, credit, popup, dialog } from './ui.js?v=planner2'
+import { yearOf } from './weather.js?v=planner2'
+import { dateCalendar } from './calendar.js'
 
 export function detail({ place: p, plan, ui, weather, heart, toggleSave, share, onChange, onClose }) {
   const { t, dates, number, decimal, fmt } = ui
   const { history } = weather.replay(p.index, plan, true)
-  const best = weather.bestDates(p.index, plan)
-  const top = [...best].sort(compare)[0]
   const dailyLabel = (d) =>
     `${fmt.format(d.date)} · ${decimal(d.t)} °C · ${decimal(d.r)} mm · ${t(d.ok ? 'yes' : 'no')}`
   popup(
@@ -59,27 +58,9 @@ export function detail({ place: p, plan, ui, weather, heart, toggleSave, share, 
             .join('')}
         </div>
       </div>
-      <div id="best-panel" hidden>
-        <p>${t('bestInfo')}</p>
-        <div class="suggestion">
-          <span><strong>${dates({ ...plan, start: top.start })}</strong> · ${top.score}%</span>
-          <button class="primary" data-pick="${top.start}">${t('use')} ${icon('arrow-right', 16)}</button>
-        </div>
-        ${best
-          .map(
-            (result, i) => `
-          <button class="month-option ${tone(result.score)}" data-pick="${result.start}">
-            <b>${ui.months[i]}</b><span>${dates({ ...plan, start: result.start }, false)}</span>
-            <i><i style="width:${result.score}%"></i></i><strong>${result.score}%</strong>${icon(
-              'chevron-right',
-              16
-            )}
-          </button>`
-          )
-          .join('')}
-      </div>
+      <div id="best-panel" hidden></div>
       <p class="source">${t('disclaimer')} · NASA POWER · 2006–2025</p>
-      ${p.photo ? `<p class="source">${icon('camera', 14)} ${credit(p.photo)}</p>` : ''}
+      ${p.photo ? `<p class="source photo-source">${icon('camera', 14)} ${credit(p.photo)}</p>` : ''}
     </div>`,
     t,
     onClose
@@ -93,10 +74,15 @@ export function detail({ place: p, plan, ui, weather, heart, toggleSave, share, 
   for (const b of $$('[data-panel]'))
     b.onclick = () => {
       for (const tab of $$('[data-panel]')) tab.setAttribute('aria-pressed', tab === b)
-      $('#history-panel').hidden = b.dataset.panel !== 'history'
-      $('#best-panel').hidden = b.dataset.panel !== 'best'
+      const best = b.dataset.panel === 'best'
+      const panel = $('#best-panel')
+      if (best && !panel.firstChild)
+        dateCalendar(panel, weather.bestDates(p.index, plan), plan, ui, onChange)
+      $('#history-panel').hidden = best
+      panel.hidden = !best
+      dialog.classList.toggle('show-calendar', best)
+      dialog.scrollTop = 0
     }
-  for (const b of $$('[data-pick]')) b.onclick = () => onChange({ ...plan, start: +b.dataset.pick })
   function inspect(e) {
     const cell = e.target.closest('[data-detail]')
     if (!cell) return

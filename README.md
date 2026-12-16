@@ -16,7 +16,7 @@ Open [the local preview](http://127.0.0.1:8000/). The site uses browser modules 
 
 - Pick a date range of 1–31 days, daily high temperatures, a precipitation limit and the minimum number of qualifying days.
 - Drag the calendar slider or use the week controls to compare another period. The default region is Europe. Switch regions on the map or search all destinations by name or country.
-- Open a place to inspect individual historical days. Best dates compares every start date in the selected year and suggests the highest-scoring departure per month.
+- Open a place to inspect individual historical days. Best dates shows how often each day met the temperature and rain limits over 20 years. Select a month to enlarge it, or pick any day to preview the full trip score before applying the dates. The suggested departure maximizes qualifying trips, then matching days, with the earliest date breaking ties. For 29 February, non-leap years use 28 February.
 - The match percentage counts trips that met the criteria in 2006–2025. Ties use the total number of matching days, then alphabetical order. Local weather may vary considerably from the grid estimates.
 - Favourites and the selected language use local storage. Calculations run on the device. Share links carry dates and preferences in the URL fragment. Sharing from a destination opens its details.
 

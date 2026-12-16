@@ -1,10 +1,10 @@
-import { languages } from './i18n.js?v=planner1'
-import { $, $$, icon, esc, btn, tone, locale, picture, credit, popup, dialog } from './ui.js?v=planner1'
-import { regionalData } from './regions.js'
-import { parsePlan, encodePlan, startsFor, compare, DAY, yearOf, monthOf } from './weather.js'
+import { languages } from './i18n.js?v=planner2'
+import { $, $$, icon, esc, btn, tone, locale, picture, credit, popup, dialog } from './ui.js?v=planner2'
+import { regionalData } from './regions.js?v=planner2'
+import { parsePlan, encodePlan, startsFor, compare, DAY, yearOf, monthOf } from './weather.js?v=planner2'
 import { createMap } from './map.js'
 import { edit } from './controls.js'
-import { detail } from './detail.js'
+import { detail } from './detail.js?v=planner2'
 
 function read(key) {
   try {
@@ -174,6 +174,7 @@ function render() {
       <button id="method">${t('disclaimer')} ${icon('info', 15)}</button>
       <button id="credits">${t('credits')}</button>
       <button id="analytics-settings" aria-controls="analytics-consent" hidden>${t('analyticsSettings')}</button>
+      <span class="byline">${t('createdBy')} <a href="https://www.linkedin.com/in/grzegorz-byrka-81175515/" target="_blank" rel="noopener noreferrer">Grzegorz Byrka · LinkedIn ${icon('arrow-up-right', 14)}</a></span>
     </footer>`
   // Optional statistics should never delay or block the planner.
   import('./analytics.js')

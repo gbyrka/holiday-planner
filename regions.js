@@ -1,4 +1,4 @@
-import { DAYS, createWeather } from './weather.js'
+import { DAYS, createWeather } from './weather.js?v=planner2'
 
 // Only request the regions that contain visible matches. Indices in the
 // unfiltered catalogue stay stable, including for the rainfall overflow table.
